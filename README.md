@@ -17,9 +17,11 @@ Web per portar les cites, els clients i la caixa de la barberia. És una pàgina
 
 Només qui té compte i és a la taula `members`. El registre obert està desactivat a Supabase. Per afegir algú:
 
-1. A Supabase, Authentication > Users > Add user > Create new user, amb una contrasenya provisional.
-2. A l'editor SQL: `insert into public.members (user_id, role) select id, 'propietari' from auth.users where email = 'correu@example.com';`
+1. A l'editor SQL de Supabase: `insert into public.invites (email, role) values ('correu@example.com', 'propietari');`
+2. A Authentication > Users > Add user > Create new user, amb una contrasenya provisional. L'accés es dona sol.
 3. La persona entra i se la canvia a Ajustos > Canvia la contrasenya.
+
+Si algú oblida la contrasenya: esborra'n l'usuari a Authentication > Users i torna'l a crear amb el mateix correu. Les cites i els clients no es perden.
 
 Els rols són `editor` i `propietari`. De moment tots dos poden fer el mateix a la web.
 
