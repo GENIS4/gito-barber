@@ -6,9 +6,9 @@
   const check = ({ data, error }) => { if (error) throw error; return data; };
   const FIELDS = {
     clients: ['name', 'phone', 'email', 'okmsg', 'hair', 'col', 'skin', 'beard', 'serv', 'notes', 'bday'],
-    appts: ['cid', 'name', 'date', 'time', 'dur', 'serv', 'price', 'st', 'note', 'told'],
+    appts: ['cid', 'name', 'date', 'time', 'dur', 'serv', 'price', 'st', 'note', 'told', 'remind_to'],
   };
-  const clean = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v ?? '']));
+  const clean = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v ?? (k.startsWith('remind') ? null : '')]));
 
   // PostgREST torna com a molt 1.000 files per petició: es demanen per pàgines.
   async function rows(table) {

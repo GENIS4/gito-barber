@@ -5,7 +5,7 @@ Web per portar les cites, els clients i la caixa de la barberia. És una pàgina
 - `app.js`: pantalles i formularis.
 - `voice.js`: entén les cites dites en veu alta. El navegador fa la transcripció.
 - `store.js`: connexió amb Supabase.
-- `config.js`: adreça i clau pública de Supabase. Buit, la web mostra dades d'exemple.
+- `config.js`: adreça i clau pública de Supabase. Sense això no s'hi pot entrar.
 - `supabase/migrations/`: taules i permisos.
 
 ## Provar-la
@@ -24,6 +24,14 @@ Només qui té compte i és a la taula `members`. El registre obert està desact
 Si algú oblida la contrasenya: esborra'n l'usuari a Authentication > Users i torna'l a crear amb el mateix correu. Les cites i els clients no es perden.
 
 Els rols són `editor` i `propietari`. De moment tots dos poden fer el mateix a la web.
+
+## Actualitzar-la sense perdre res
+
+La llibreta té dades reals. Les migracions només poden afegir coses: no esborris ni canviïs cites, clients ni cobraments. En publicar, puja el número `?v=` d'`index.html` perquè els navegadors agafin els fitxers nous.
+
+## Recordatoris
+
+Cada 15 minuts, `pg_cron` crida la funció `recordatoris`. A partir de les 9 del matí (hora de Madrid) envia un correu per cada cita pendent de l'endemà, amb un Gmail. Necessita dos secrets a Supabase, Edge Functions > Secrets: `GMAIL_USER` i `GMAIL_APP_PASSWORD` (contrasenya d'aplicació de Google).
 
 ## Canviar de comptes
 
